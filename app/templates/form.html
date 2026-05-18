@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SimplifIQ — Free Business Audit</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: #0f0f1a;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 20px;
+      color: #e2e2ef;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 560px;
+    }
+
+    .brand {
+      text-align: center;
+      margin-bottom: 36px;
+    }
+
+    .brand h1 {
+      font-size: 28px;
+      font-weight: 700;
+      color: #ffffff;
+      letter-spacing: -0.5px;
+    }
+
+    .brand p {
+      font-size: 15px;
+      color: #8888aa;
+      margin-top: 8px;
+      line-height: 1.5;
+    }
+
+    .card {
+      background: #1a1a2e;
+      border: 1px solid #2a2a44;
+      border-radius: 12px;
+      padding: 40px;
+    }
+
+    .card h2 {
+      font-size: 18px;
+      font-weight: 600;
+      color: #ffffff;
+      margin-bottom: 28px;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    label {
+      display: block;
+      font-size: 13px;
+      font-weight: 500;
+      color: #9999bb;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      margin-bottom: 7px;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      background: #0f0f1a;
+      border: 1px solid #2a2a44;
+      border-radius: 6px;
+      padding: 11px 14px;
+      font-size: 15px;
+      color: #e2e2ef;
+      outline: none;
+      transition: border-color 0.2s;
+      font-family: inherit;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: #4f46e5;
+    }
+
+    select option {
+      background: #1a1a2e;
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 90px;
+    }
+
+    .row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    button[type="submit"] {
+      width: 100%;
+      margin-top: 8px;
+      padding: 14px;
+      background: #4f46e5;
+      color: #ffffff;
+      border: none;
+      border-radius: 6px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    button[type="submit"]:hover { background: #4338ca; }
+    button[type="submit"]:disabled { background: #3a3a5a; cursor: not-allowed; }
+
+    .notice {
+      text-align: center;
+      font-size: 13px;
+      color: #666688;
+      margin-top: 16px;
+    }
+
+    .success-box, .error-box {
+      display: none;
+      padding: 18px 24px;
+      border-radius: 8px;
+      margin-top: 24px;
+      font-size: 15px;
+      line-height: 1.5;
+    }
+
+    .success-box {
+      background: #1a2f1a;
+      border: 1px solid #2d5a2d;
+      color: #6fcf6f;
+    }
+
+    .error-box {
+      background: #2f1a1a;
+      border: 1px solid #5a2d2d;
+      color: #cf6f6f;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="brand">
+      <h1>SimplifIQ</h1>
+      <p>Enter your details and we will prepare a personalised business audit<br>and send it to your inbox within minutes.</p>
+    </div>
+
+    <div class="card">
+      <h2>Request Your Free Business Audit</h2>
+
+      <form id="lead-form">
+        <div class="row">
+          <div class="form-group">
+            <label for="full_name">Full Name *</label>
+            <input type="text" id="full_name" name="full_name" required placeholder="Jane Smith">
+          </div>
+          <div class="form-group">
+            <label for="email">Business Email *</label>
+            <input type="email" id="email" name="email" required placeholder="jane@company.com">
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="form-group">
+            <label for="company_name">Company Name *</label>
+            <input type="text" id="company_name" name="company_name" required placeholder="Acme Corp">
+          </div>
+          <div class="form-group">
+            <label for="company_website">Website</label>
+            <input type="text" id="company_website" name="company_website" placeholder="acmecorp.com">
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="form-group">
+            <label for="industry">Industry *</label>
+            <select id="industry" name="industry" required>
+              <option value="">Select...</option>
+              <option value="Technology">Technology</option>
+              <option value="Healthcare">Healthcare</option>
+              <option value="Finance & Banking">Finance & Banking</option>
+              <option value="Retail & E-commerce">Retail & E-commerce</option>
+              <option value="Manufacturing">Manufacturing</option>
+              <option value="Education">Education</option>
+              <option value="Real Estate">Real Estate</option>
+              <option value="Logistics & Supply Chain">Logistics & Supply Chain</option>
+              <option value="Hospitality & Tourism">Hospitality & Tourism</option>
+              <option value="Marketing & Advertising">Marketing & Advertising</option>
+              <option value="Legal & Compliance">Legal & Compliance</option>
+              <option value="Construction">Construction</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="company_size">Company Size *</label>
+            <select id="company_size" name="company_size" required>
+              <option value="">Select...</option>
+              <option value="1 (Solo founder)">1 (Solo founder)</option>
+              <option value="2-10">2–10</option>
+              <option value="11-50">11–50</option>
+              <option value="51-200">51–200</option>
+              <option value="200+">200+</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="phone">Phone (optional)</label>
+          <input type="tel" id="phone" name="phone" placeholder="+1 555 000 0000">
+        </div>
+
+        <div class="form-group">
+          <label for="primary_challenge">What is your primary business challenge?</label>
+          <textarea id="primary_challenge" name="primary_challenge"
+            placeholder="Describe the biggest operational or growth challenge your team is dealing with right now."></textarea>
+        </div>
+
+        <button type="submit" id="submit-btn">Get My Free Report</button>
+        <p class="notice">No spam. Report delivered within 5 minutes.</p>
+      </form>
+
+      <div class="success-box" id="success-box"></div>
+      <div class="error-box" id="error-box"></div>
+    </div>
+  </div>
+
+  <script>
+    const form = document.getElementById('lead-form');
+    const submitBtn = document.getElementById('submit-btn');
+    const successBox = document.getElementById('success-box');
+    const errorBox = document.getElementById('error-box');
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Preparing your report...';
+      successBox.style.display = 'none';
+      errorBox.style.display = 'none';
+
+      const data = {
+        full_name: form.full_name.value.trim(),
+        email: form.email.value.trim(),
+        company_name: form.company_name.value.trim(),
+        company_website: form.company_website.value.trim() || null,
+        industry: form.industry.value,
+        company_size: form.company_size.value,
+        phone: form.phone.value.trim() || null,
+        primary_challenge: form.primary_challenge.value.trim() || null,
+      };
+
+      try {
+        const resp = await fetch('/submit', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(data),
+        });
+
+        const result = await resp.json();
+
+        if (resp.ok && result.status === 'success') {
+          successBox.textContent = result.message;
+          successBox.style.display = 'block';
+          form.reset();
+        } else {
+          throw new Error(result.detail || 'Submission failed. Please try again.');
+        }
+      } catch (err) {
+        errorBox.textContent = err.message;
+        errorBox.style.display = 'block';
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Get My Free Report';
+      }
+    });
+  </script>
+</body>
+</html>
