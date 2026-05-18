@@ -12,14 +12,61 @@ An end-to-end lead pipeline built for SimplifIQ's technical assessment. A prospe
 
 ```mermaid
 flowchart TD
-    ... (upar wala pura diagram)
+    A[Lead form submission] --> B[Form validation\nPydantic models]
+    B --> C{Website URL\nprovided?}
+    C -- Yes --> D[Website scraper\nHomepage / About / Services]
+    C -- No --> E[Skip scraping\nUse form data only]
+    D --> F[Extract metadata\ntech stack, social links, content]
+    E --> F
+    F --> G[Gemini 2.5 Flash\nStructured JSON prompt]
+    G --> H[Parse AI response\nExecutive summary, pain points,\nrecommendations, quick wins]
+    H --> I[Jinja2 template rendering\nreport.html]
+    I --> J[WeasyPrint\nHTML to PDF]
+    J --> K[Gmail SMTP\nPDF attachment]
+    K --> L[Email delivered\nto prospect]
+    J --> M[(Google Drive\narchive)]
+    B --> N[(Google Sheets\nlead log)]
+    K --> N
+
+    style A fill:#1a1a2e,color:#fff
+    style L fill:#1a2f1a,color:#6fcf6f
+    style G fill:#2a1a3e,color:#c0b4f4
 ```
 
 **Module pipeline**
 
 ```mermaid
 flowchart LR
-    ... (upar wala pura diagram)
+    subgraph Input
+        F[form.html\nFastAPI GET /]
+        S[POST /submit\nLeadSubmission model]
+    end
+
+    subgraph Enrichment
+        SC[scraper.py\nrequests + BeautifulSoup4]
+        EN[enricher.py\ngoogle-genai SDK]
+    end
+
+    subgraph Generation
+        PG[pdf_generator.py\nJinja2 + WeasyPrint]
+        ES[email_service.py\nsmtplib SMTP]
+    end
+
+    subgraph Optional
+        SH[sheets_service.py\ngspread]
+        DR[drive_service.py\ngoogle-api-python-client]
+    end
+
+    F --> S
+    S -->|BackgroundTask| SC
+    SC -->|ScrapedData| EN
+    EN -->|EnrichedCompanyData| PG
+    PG -->|PDF path| ES
+    PG --> DR
+    S --> SH
+    ES -->|Report| Prospect([Prospect inbox])
+
+    style Prospect fill:#1a2f1a,color:#6fcf6f
 ```
 
 
