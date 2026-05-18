@@ -6,6 +6,23 @@ An end-to-end lead pipeline built for SimplifIQ's technical assessment. A prospe
 
 ## What it does
 
+## Architecture
+
+**Process flow**
+
+```mermaid
+flowchart TD
+    ... (upar wala pura diagram)
+```
+
+**Module pipeline**
+
+```mermaid
+flowchart LR
+    ... (upar wala pura diagram)
+```
+
+
 1. **Lead form** — a clean web form collects company details and the prospect's primary business challenge.
 2. **Website scraping** — the system fetches the company's homepage, about page, and services page to extract technologies, social links, founding year, and content.
 3. **AI report generation** — Gemini 2.5 Flash analyses the scraped data alongside the form submission and produces a structured business audit: executive summary, company overview, industry context, pain points, five prioritised recommendations, quick wins, and next steps.
