@@ -1,10 +1,18 @@
 # SimplifIQ Lead Automation
 
-An end-to-end lead pipeline built for SimplifIQ's technical assessment. A prospect fills out a form, the system scrapes their website, generates a personalised business audit using Google Gemini, converts it to a PDF, and emails it — all without manual intervention.
+An end-to-end lead pipeline, built as a technical assessment for SimplifIQ. A prospect fills out a form, the system scrapes their website, generates a personalised business audit using Google Gemini, converts it to a PDF, and emails it — all without manual intervention.
 
 ---
 
 ## What it does
+
+1. **Lead form** — a clean web form collects company details and the prospect's primary business challenge.
+2. **Website scraping** — the system fetches the company's homepage, about page, and services page to extract technologies, social links, founding year, and content.
+3. **AI report generation** — Gemini 2.5 Flash analyses the scraped data alongside the form submission and produces a structured business audit: executive summary, company overview, industry context, pain points, five prioritised recommendations, quick wins, and next steps.
+4. **PDF generation** — the audit is rendered through a Jinja2 HTML template and converted to a multi-page PDF via WeasyPrint.
+5. **Email delivery** — the PDF is attached to a branded HTML email and sent to the prospect via Gmail SMTP.
+6. **Google Sheets logging** (optional) — each lead is logged with submission timestamp and report status.
+7. **Google Drive archiving** (optional) — the generated PDF is uploaded to a designated Drive folder.
 
 ## Architecture
 
@@ -69,14 +77,6 @@ flowchart LR
     style Prospect fill:#1a2f1a,color:#6fcf6f
 ```
 
-
-1. **Lead form** — a clean web form collects company details and the prospect's primary business challenge.
-2. **Website scraping** — the system fetches the company's homepage, about page, and services page to extract technologies, social links, founding year, and content.
-3. **AI report generation** — Gemini 2.5 Flash analyses the scraped data alongside the form submission and produces a structured business audit: executive summary, company overview, industry context, pain points, five prioritised recommendations, quick wins, and next steps.
-4. **PDF generation** — the audit is rendered through a Jinja2 HTML template and converted to a multi-page PDF via WeasyPrint.
-5. **Email delivery** — the PDF is attached to a branded HTML email and sent to the prospect via Gmail SMTP.
-6. **Google Sheets logging** (optional) — each lead is logged with submission timestamp and report status.
-7. **Google Drive archiving** (optional) — the generated PDF is uploaded to a designated Drive folder.
 
 ---
 
